@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "ScheduleForge",
+  "short_name": "ScheduleForge",
+  "description": "A local-first timetable for alternating weeks.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#101722",
+  "background_color": "#0c111a",
+  "icons": [
+    {"src":"./assets/mark-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"./assets/mark-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

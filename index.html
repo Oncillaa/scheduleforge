@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101722">
+  <meta name="description" content="A private, offline-ready weekly timetable editor for alternating schedules.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+  <title>ScheduleForge · Weekly workspace</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+  <svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16m-11 5h6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16m-8 3v3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="i-arrow-out" viewBox="0 0 24 24"><path d="M7 17 17 7m-7 0h7v7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m13 7 4 4M5 19l4-1 10-10-4-4L5 14v5Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 19h18L12 4Zm0 6v4m0 2v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5m-4 4 4-4 4 4M5 16v4h14v-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="topbar wrap">
+      <a class="brand" href="./" aria-label="ScheduleForge home">
+        <img src="./assets/mark.svg" alt="" width="34" height="34">
+        <span>Schedule<span class="brand-accent">Forge</span></span>
+      </a>
+      <span class="top-label">PERSONAL TOOLS / 01</span>
+      <nav class="top-actions" aria-label="Workspace actions">
+        <span id="storage-badge" class="storage-badge"><span></span> LOCAL WORKSPACE</span>
+        <button id="language" type="button" class="button button-shell lang-button" aria-label="Switch to Russian" title="Switch to Russian">RU</button>
+        <button id="open-data" class="button button-shell"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span>Files &amp; settings</span></button>
+        <button id="add-event" class="button button-primary"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-long">New event</span><span class="add-short">Add</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap workspace">
+    <section class="headline" aria-labelledby="page-title">
+      <div class="intro">
+        <div class="eyebrow"><span class="signal" aria-hidden="true"></span> WEEKLY WORKSPACE</div>
+        <h1 id="page-title">Plan your week<span>.</span></h1>
+        <p>One timetable. Every week, even the odd ones.</p>
+      </div>
+      <div class="week-dial" aria-label="Week information">
+        <div><span class="micro-label">ISO WEEK</span><strong id="week-number">00</strong></div>
+        <div><span class="micro-label">CYCLE</span><strong id="week-parity" class="cycle">–</strong></div>
+        <div><span class="micro-label">PLANNED</span><strong id="week-total" class="planned">0</strong><span class="dial-unit">events</span></div>
+      </div>
+    </section>
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-bar">
+        <div class="board-calendar">
+          <div class="week-stepper" aria-label="Change the displayed week">
+            <button type="button" class="icon-button" id="prev-week" aria-label="Previous week" title="Previous week"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+            <button type="button" class="icon-button" id="next-week" aria-label="Next week" title="Next week"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+          <div class="date-heading">
+            <h2 id="board-title">This week</h2>
+            <div class="date-detail"><span id="week-range">—</span><label for="jump-date" class="jump-date" title="Jump to date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span class="visually-hidden">Jump to date</span><input type="date" id="jump-date" min="1900-01-08" max="9999-12-26"></label></div>
+          </div>
+          <button type="button" class="button button-quiet" id="today">Today</button>
+        </div>
+        <div class="board-tools">
+          <label class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search current week</span><input id="search" type="search" placeholder="Search this week" maxlength="100" autocomplete="off" spellcheck="false"><span class="key-hint" aria-hidden="true">/</span></label>
+          <button id="show-all" type="button" class="button button-quiet scope-toggle" aria-pressed="false">All rules</button>
+        </div>
+      </div>
+      <div class="board-body">
+        <div class="board-main">
+          <div id="timeline" class="timeline" aria-label="Weekly timetable"></div>
+          <div id="agenda" class="agenda" aria-label="Daily timetable"></div>
+          <div id="rules" class="rules" hidden></div>
+          <div class="board-footer" id="board-footer">
+            <span class="footer-note"><span class="signal" aria-hidden="true"></span> Local times <span class="footer-divider">·</span> Monday start</span>
+            <ul class="legend" id="legend" aria-label="Event categories"></ul>
+          </div>
+        </div>
+        <aside class="inspector" aria-label="Schedule insights">
+          <div class="rail-section">
+            <div class="section-label"><span>01</span> WEEK SUMMARY</div>
+            <div class="summary-metric"><strong id="hours-value">0h</strong><span>scheduled</span></div>
+            <div class="category-meter" id="category-meter" aria-hidden="true"></div>
+            <div class="category-breakdown" id="category-breakdown"></div>
+          </div>
+          <div class="rail-section" id="collision-section">
+            <div class="section-label"><span>02</span> COLLISIONS</div>
+            <div id="collision-list"></div>
+          </div>
+          <div class="rail-section privacy-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+            <div><strong>Nothing leaves this device.</strong><p id="privacy-copy">Your timetable stays in this browser.</p></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <footer class="bottom"><span>SCHEDULEFORGE / LOCAL FIRST</span><span id="mode-label">WEEK VIEW · SYNTHETIC SAMPLE</span></footer>
+  </main>
+  <dialog id="event-dialog" aria-labelledby="event-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header"><div><div class="eyebrow" id="event-kicker">WEEKLY RULE</div><h2 id="event-dialog-title">New event</h2></div><button id="event-close" type="button" class="icon-button" aria-label="Close event editor"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <form id="event-form" autocomplete="off">
+        <label class="field"><span>Title</span><input id="event-title" name="title" maxlength="100" required placeholder="e.g. Studio workshop" autofocus></label>
+        <div class="fields-2">
+          <label class="field"><span>Day</span><select id="event-day" name="day"></select></label>
+          <label class="field"><span>Repeats</span><select id="event-repeat" name="recurrence"><option value="all">Every week</option><option value="odd">Odd ISO weeks</option><option value="even">Even ISO weeks</option></select></label>
+        </div>
+        <div class="fields-2">
+          <label class="field"><span>Start</span><input id="event-start" type="time" name="start" required></label>
+          <label class="field"><span>End</span><input id="event-end" type="time" name="end" required></label>
+        </div>
+        <div class="fields-2">
+          <label class="field"><span>Category</span><select id="event-category" name="category"></select></label>
+          <label class="field"><span>Location (optional)</span><input id="event-location" name="location" maxlength="100" placeholder="e.g. Room 204"></label>
+        </div>
+        <label class="field"><span>Notes (optional)</span><textarea id="event-notes" name="notes" maxlength="400" rows="2" placeholder="Anything you want to remember"></textarea></label>
+        <div id="event-overlap" class="form-warning" hidden></div>
+        <div id="event-error" class="form-error" role="alert" hidden></div>
+        <div class="dialog-actions">
+          <button type="button" class="button button-danger" id="delete-event" hidden><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Delete</button>
+          <button type="button" class="button button-shell" id="cancel-event">Cancel</button>
+          <button type="submit" class="button button-primary" id="save-event">Save event</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="data-dialog" aria-labelledby="data-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header"><div><div class="eyebrow">LOCAL WORKSPACE</div><h2 id="data-dialog-title">Files &amp; settings</h2></div><button id="data-close" type="button" class="icon-button" aria-label="Close files and settings"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <section class="settings-section">
+        <h3>Schedule backup</h3>
+        <p>Export an editable JSON backup, or replace this timetable with a ScheduleForge backup.</p>
+        <div class="settings-buttons">
+          <button id="json-export" type="button" class="button button-shell"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Export JSON</button>
+          <button id="json-import" type="button" class="button button-shell"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg> Import JSON</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </section>
+      <section class="settings-section">
+        <h3>Calendar file</h3>
+        <p>Choose an inclusive date window. Times are exported as local wall-clock times. Nothing syncs automatically.</p>
+        <form id="ics-form">
+          <div class="fields-2">
+            <label class="field"><span>From</span><input type="date" id="ics-start" min="1900-01-01" max="9999-12-31" required></label>
+            <label class="field"><span>Through</span><input type="date" id="ics-end" min="1900-01-01" max="9999-12-31" required></label>
+          </div>
+          <div class="settings-buttons ics-actions"><button type="submit" class="button button-primary"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download .ics</button><span id="ics-summary" class="ics-summary" aria-live="polite"></span></div>
+        </form>
+      </section>
+      <section class="settings-section">
+        <h3>Browser storage</h3>
+        <label class="checkbox"><input type="checkbox" id="persist-choice"> Remember this timetable in this browser</label>
+        <p>When off, the current timetable exists only until this tab closes or reloads. Backup first if you need it later.</p>
+        <div class="settings-buttons">
+          <button id="load-example" type="button" class="button button-shell">Load sample</button>
+          <button id="clear-data" type="button" class="button button-danger"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Clear timetable</button>
+        </div>
+      </section>
+      <div id="data-error" class="form-error" role="alert" hidden></div>
+    </div>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-shell">
+      <div class="dialog-header"><div><div class="eyebrow">CONFIRM CHANGE</div><h2 id="confirm-title"></h2></div></div>
+      <p id="confirm-text" class="confirm-text"></p>
+      <div class="dialog-actions confirm-actions"><button id="confirm-no" type="button" class="button button-shell" autofocus>Cancel</button><button id="confirm-yes" type="button" class="button button-primary">Continue</button></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

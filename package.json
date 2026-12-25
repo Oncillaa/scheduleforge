@@ -1,0 +1,10 @@
+{
+  "name": "scheduleforge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local-first visual timetable for alternating weeks.",
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": {"start": "node ./tools/serve.mjs", "test": "node --test"},
+  "license": "MIT"
+}
