@@ -1,3 +1,5 @@
+![ScheduleForge — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
+
 # ScheduleForge
 
 **[Открыть приложение онлайн →](https://oncillaa.github.io/apps/scheduleforge/)** · [Скачать](https://github.com/Oncillaa/scheduleforge/releases) · [Все 15 без установки](https://github.com/Oncillaa/oncilla-offline-studio/releases/tag/v1.1.0)
