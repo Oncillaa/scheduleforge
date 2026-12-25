@@ -1,6 +1,6 @@
 # ScheduleForge
 
-**[Open the app online →](https://oncillaa.github.io/apps/scheduleforge/)** · [Downloads](https://github.com/Oncillaa/scheduleforge/releases)
+**[Open the app online →](https://oncillaa.github.io/apps/scheduleforge/)** · [Downloads](https://github.com/Oncillaa/scheduleforge/releases) · [All 15 portable tools](https://github.com/Oncillaa/oncilla-offline-studio/releases/tag/v1.1.0)
 
 **A weekly timetable that understands odd and even weeks.** Your calendar stays in your browser.
 
