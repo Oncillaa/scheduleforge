@@ -1,5 +1,7 @@
 # ScheduleForge
 
+**[Открыть приложение онлайн →](https://oncillaa.github.io/apps/scheduleforge/)** · [Скачать](https://github.com/Oncillaa/scheduleforge/releases)
+
 **Расписание, которое различает чётные и нечётные недели.** Занятия, проекты и личные дела в одной сетке. Редактирование с точностью до минуты, без аккаунта.
 
 [English](README.md) · [Скриншот для компьютера](docs/desktop.png) · [Редактор события](docs/editor.png)
