@@ -7,6 +7,8 @@ if(!Number.isInteger(port)||port<0||port>65535) throw new Error('PORT must be an
 const files=new Map([
   ['/index.html','text/html; charset=utf-8'],
   ['/src/style.css','text/css; charset=utf-8'],
+  ['/assets/rainline-hero.jpg','image/jpeg; charset=utf-8'],
+  ['/assets/rainline-loop.webp','image/webp; charset=utf-8'],
   ['/src/core.mjs','text/javascript; charset=utf-8'],
   ['/src/app.mjs','text/javascript; charset=utf-8'],
   ['/src/i18n.mjs','text/javascript; charset=utf-8'],

@@ -2,9 +2,9 @@
 
 const ROOT = self.registration.scope;
 const CACHE_PREFIX = `scheduleforge-static:${ROOT}:`;
-const CACHE = CACHE_PREFIX+'v1';
+const CACHE = CACHE_PREFIX+'v1-night-lab';
 const bundled = [
-  'index.html','src/app.mjs','src/core.mjs','src/style.css','src/i18n.mjs',
+  'index.html','src/app.mjs','src/core.mjs','src/style.css','assets/rainline-hero.jpg','assets/rainline-loop.webp','src/i18n.mjs',
   'manifest.webmanifest','assets/mark.svg','assets/mark-192.png','assets/mark-512.png',
 ].map(path=>new URL(path,ROOT).href);
 const assetURLs = new Set(bundled);

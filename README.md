@@ -1,4 +1,4 @@
-![ScheduleForge — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
+![ScheduleForge · ONCILLA Night Lab](docs/brand/cover.jpg)
 
 # ScheduleForge
 
